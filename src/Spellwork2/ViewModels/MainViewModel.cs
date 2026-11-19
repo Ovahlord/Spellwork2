@@ -111,16 +111,12 @@ public partial class MainViewModel : ViewModelBase
             
             if (string.IsNullOrWhiteSpace(SpellIdOrNameFilter))
                 return true;
-            
-            if (int.TryParse(SpellIdOrNameFilter, out int spellId))
-                if (spellInfo.SpellId != spellId)
-                    return false;
-            
-            if (!string.IsNullOrWhiteSpace(spellInfo.Name))
-                if (!spellInfo.Name.Contains(SpellIdOrNameFilter, StringComparison.OrdinalIgnoreCase))
-                    return false;
-            
-            return true;
+
+            if ((int.TryParse(SpellIdOrNameFilter, out int spellId) && spellInfo.SpellId == spellId) ||
+                (!string.IsNullOrWhiteSpace(spellInfo.Name) && spellInfo.Name.Contains(SpellIdOrNameFilter, StringComparison.OrdinalIgnoreCase)))
+                return true;
+
+            return false;
         });
         
         SpellInfoSource.RefreshFilter();
