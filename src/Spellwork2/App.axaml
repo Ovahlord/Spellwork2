@@ -9,38 +9,10 @@
         <local:ViewLocator />
     </Application.DataTemplates>
 
-     <Application.Resources>
-         <ResourceDictionary>
-             <ResourceDictionary.ThemeDictionaries>
-                 
-                 <ResourceDictionary x:Key="Default">
-                     <SolidColorBrush x:Key="ExpanderHeaderBackground">#CCCCCC</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver">#CCCCCC</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed">#CCCCCC</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderContentBackground">#FFFFFF</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderContentBorderBrush">#E0E0E0</SolidColorBrush>
-                 </ResourceDictionary>
-                 
-                 <ResourceDictionary x:Key="Dark">
-                     <SolidColorBrush x:Key="ExpanderHeaderBackground">#333333</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver">#333333</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed">#333333</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderContentBackground">#1E1E1E</SolidColorBrush>
-                     <SolidColorBrush x:Key="ExpanderContentBorderBrush">#808080</SolidColorBrush>
-                 </ResourceDictionary>        
-                 
-             </ResourceDictionary.ThemeDictionaries>
-         </ResourceDictionary>
-     </Application.Resources>
-             
     <Application.Styles>
-        <FluentTheme>
-            <FluentTheme.Palettes>
-                <ColorPaletteResources x:Key="Dark" RegionColor="#1E1E1E"/>
-            </FluentTheme.Palettes>
-        </FluentTheme>
+        <Fluent2Theme/>
         
-        <StyleInclude Source="avares://Avalonia.Controls.TreeDataGrid/Themes/Generic.axaml"/>
+        <StyleInclude Source="avares://Avalonia.Controls.TreeDataGrid/Themes/Fluent.axaml"/>
         
         <Style Selector="NotificationCard">
             <Setter Property="Width" Value="500" />
