@@ -61,7 +61,7 @@
             </Grid>
             
             <Separator DockPanel.Dock="Left"
-                       Height="NaN" Width="1"/>
+                       Height="NaN" Width="1" Margin="10"/>
             
             <!-- Filter Panel -->
             <ScrollViewer DockPanel.Dock="Left">
@@ -80,7 +80,7 @@
             </ScrollViewer>
             
             <Separator DockPanel.Dock="Left"
-                       Height="NaN" Width="1"/>
+                       Height="NaN" Width="1" Margin="10"/>
             
             <!-- SpellInfo Display -->
             <ScrollViewer DockPanel.Dock="Left" AllowAutoHide="False">
