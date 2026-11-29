@@ -176,17 +176,18 @@
                 <!-- Attributes -->
                 <TableView ItemsSource="{Binding Attributes}" 
                            IsVisible="{Binding HasAttributes}"
-                           Margin="2">
+                           Margin="2"
+                           CanUserResizeColumns="False">
                     <TableView.Columns>
                         <TableViewColumn Header="Attribute" 
                                          Binding="{Binding AttributeTitle}" 
-                                         Width="150"/>
+                                         Width="120"/>
                         <TableViewColumn Header="Value" 
                                          Binding="{Binding AttributeValue, 
                                          StringFormat={}0x{0:X8}}" 
-                                         Width="150"/>
+                                         Width="120"/>
                         <TableViewColumn Header="Enums" 
-                                         Width="Auto">
+                                         Width="320">
                             <TableViewColumn.CellTemplate>
                                 <DataTemplate>
                                     <SelectableTextBlock Text="{Binding AttributeNames}" TextWrapping="Wrap"/>
