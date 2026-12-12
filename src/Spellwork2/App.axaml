@@ -9,6 +9,10 @@
         <local:ViewLocator />
     </Application.DataTemplates>
 
+     <Application.Resources>
+         <FontFamily x:Key="FrizQuadrataFont">avares://Spellwork2/Assets#Friz Quadrata</FontFamily>
+     </Application.Resources>
+             
     <Application.Styles>
         <Fluent2Theme/>
         
