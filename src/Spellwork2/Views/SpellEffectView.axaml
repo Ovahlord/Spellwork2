@@ -11,110 +11,149 @@
         <vm:SpellEffectViewModel />
     </Design.DataContext>
     
-    <GroupBox Header="{Binding}" Margin="5">
-        <GroupBox.HeaderTemplate>
-            <DataTemplate DataType="vm:SpellEffectViewModel">
-                <SelectableTextBlock FontWeight="Bold">
-                    <SelectableTextBlock.Text>
-                        <MultiBinding StringFormat="EFFECT_{0} - {1} ({2})">
-                            <Binding Path="EffectIndex"/>
-                            <Binding Path="EffectName"/>
-                            <Binding Path="Effect"/>
-                        </MultiBinding>
-                    </SelectableTextBlock.Text>
-                </SelectableTextBlock>
-            </DataTemplate>
-        </GroupBox.HeaderTemplate>
+    <Border BorderThickness="2"
+            CornerRadius="5"
+            Background="Black" 
+            Margin="2"
+            BoxShadow="0 0 5 2 Black">
         
-        <StackPanel>
-            <StackPanel Spacing="2" Margin="15,0,0,0">
-            <StackPanel>
-                <!-- Aura -->
-                <StackPanel IsVisible="{Binding HasAura}">
-                    <SelectableTextBlock>
-                        <Run Text="Aura: " FontWeight="DemiBold"/>
-                        <Run Text="{Binding EffectAuraName}"/>
-                        <Run Text="{Binding EffectAura, StringFormat=({0})}"/>
-                    </SelectableTextBlock>
-                    
-                    <StackPanel Margin="15,0,0,0">
-                        <SelectableTextBlock>
-                            <Run Text="Period: " FontWeight="DemiBold"/> 
-                            <Run Text="{Binding Period}"/>
-                        </SelectableTextBlock>
-                    </StackPanel>
-                    <TextBlock/>
-                </StackPanel>
-                
-                <!-- Target A-->
-                <SelectableTextBlock>
-                    <Run Text="TargetA: " FontWeight="DemiBold"/>
-                    <Run Text="{Binding ImplicitTargetA}"/>
-                    <Run Text="{Binding RadiusA}"/>
-                </SelectableTextBlock>
-                
-                <!-- Target B-->
-                <SelectableTextBlock>
-                    <Run Text="TargetB: " FontWeight="DemiBold"/>
-                    <Run Text="{Binding ImplicitTargetB}"/>
-                    <Run Text="{Binding RadiusB}"/>
-                </SelectableTextBlock>
-                
-                <TextBlock/>
-                
-                <!-- Effect -->
-                <StackPanel>
-                    <SelectableTextBlock>
-                        <Run Text="BasePoints: " FontWeight="DemiBold"/>
-                        <Run Text="{Binding BasePoints}"/>
-                        <Run Text=" Variance: " FontWeight="DemiBold"/>
-                        <Run Text="{Binding Variance}"/>
-                        <Run Text=" DieSides: " FontWeight="DemiBold"/>
-                        <Run Text="{Binding DieSides}"/>
-                    </SelectableTextBlock>
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="LightGray" Offset="0.0" />
+                <GradientStop Color="Gray" Offset="1.0" />
+            </LinearGradientBrush>
+        </Border.BorderBrush>
         
-                    <SelectableTextBlock TextWrapping="Wrap">
-                        <Run Text="MiscValueA: " FontWeight="DemiBold"/>
-                        <Run Text="{Binding EffectMiscValues[0]}"/>
-                        <Run Text="{Binding MiscValueAInfo}"/>
-                    </SelectableTextBlock>
-                    
-                    <SelectableTextBlock TextWrapping="Wrap">
-                        <Run Text="MiscValueB: " FontWeight="DemiBold"/>
-                        <Run Text="{Binding EffectMiscValues[1]}"/>
-                        <Run Text="{Binding MiscValueBInfo}"/>
-                    </SelectableTextBlock>
-                    
-                    <StackPanel Orientation="Horizontal" IsVisible="{Binding HasTriggerSpell}">
-                        <TextBlock Text="TriggerSpell:" FontWeight="DemiBold" VerticalAlignment="Center"/>
-                        <HyperlinkButton Name="TriggerSpellHyperlink"
-                                         Command="{Binding SelectSpellFromList}"
-                                         CommandParameter="{Binding TriggerSpell}"
-                                         ToolTip.Tip="Opens the spell info for this spell if exists">
-                            <TextBlock>
-                                <TextBlock.Text>
-                                    <MultiBinding StringFormat="{}{0} ({1})">
-                                        <Binding Path="TriggerSpell"/> 
-                                        <Binding Path="TriggerSpellName"/> 
-                                    </MultiBinding>
-                                </TextBlock.Text>
-                            </TextBlock>
-                        </HyperlinkButton>
-                    </StackPanel>
-                    
-                    <SelectableTextBlock IsVisible="{Binding CreatesItem}">
-                        <Run Text="Created Item: " FontWeight="DemiBold"/>
-                        <Run Text="{Binding EffectItemType}"/>
-                        <Run Text="{Binding ItemTypeName, StringFormat=({0})}"/>
-                    </SelectableTextBlock>
+        <StackPanel Margin="9" Spacing="5">
+            
+            <!-- Header -->
+            <SelectableTextBlock FontFamily="{StaticResource FrizQuadrataFont}"
+                                 FontSize="20"
+                                 Foreground="White"
+                                 Margin="0 0 0 5">
+                <Run Text="{Binding EffectIndex, StringFormat='EFFECT_{0} - '}"  />
+                <Run Text="{Binding EffectName}"/>
+                <Run Text="{Binding Effect, StringFormat='({0})'}"/>
+            </SelectableTextBlock>
+            
+            <!-- Targets -->
+            <SelectableTextBlock FontFamily="{StaticResource FrizQuadrataFont}"
+                                 FontSize="16"
+                                 Foreground="#FFD100">
+                <Run Text="{Binding ImplicitTargetA, StringFormat='TargetA: {0}'}"/>
+                <Run Text="{Binding RadiusA}"/>
+            </SelectableTextBlock>
+            
+            <SelectableTextBlock FontFamily="{StaticResource FrizQuadrataFont}"
+                                 FontSize="16"
+                                 Foreground="#FFD100">
+                <Run Text="{Binding ImplicitTargetB, StringFormat='TargetB: {0}'}"/>
+                <Run Text="{Binding RadiusB}"/>
+            </SelectableTextBlock>
+            
+            <!-- Aura Info -->
+            <Separator IsVisible="{Binding HasAura}"
+                       Background="DimGray"/>
+            
+            <StackPanel Spacing="5" IsVisible="{Binding HasAura}">
+                <SelectableTextBlock FontFamily="{StaticResource FrizQuadrataFont}"
+                                     FontSize="16"
+                                     Foreground="White">
+                    <Run Text="{Binding EffectAuraName, StringFormat='Aura: {0}'}"/>
+                    <Run Text="{Binding EffectAura, StringFormat='({0})'}"/>
+                </SelectableTextBlock>
+                
+                <SelectableTextBlock Text="{Binding Period, StringFormat='Period: {0}'}"
+                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                     FontSize="16"
+                                     Foreground="#FFD100"
+                                     IsVisible="{Binding HasPeriod}"/>
+            </StackPanel>
+            
+            <Separator IsVisible="{Binding HasAura}"
+                       Background="DimGray"/>
+            
+            <!-- Effect Value Data-->
+            <StackPanel Orientation="Horizontal"
+                        IsVisible="{Binding HasTriggerSpell}">
 
-                </StackPanel>
+                <TextBlock Text="TriggerSpell: "
+                           VerticalAlignment="Center"
+                           FontFamily="{StaticResource FrizQuadrataFont}"
+                           FontSize="16"
+                           Foreground="#FFD100" />
+
+                <HyperlinkButton Name="TriggerSpellHyperlink"
+                                 Command="{Binding SelectSpellFromList}"
+                                 CommandParameter="{Binding TriggerSpell}"
+                                 Padding="0"
+                                 ToolTip.Tip="Opens the spell info for this spell if exists">
+
+                    <TextBlock FontFamily="{StaticResource FrizQuadrataFont}"
+                               FontSize="16"
+                               Foreground="#1eff00">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} ({1})">
+                                <Binding Path="TriggerSpell" />
+                                <Binding Path="TriggerSpellName" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </HyperlinkButton>
+            </StackPanel>
+
+            <SelectableTextBlock TextWrapping="Wrap"
+                                 FontFamily="{StaticResource FrizQuadrataFont}"
+                                 FontSize="16"
+                                 Foreground="#FFD100">
+                <Run Text="{Binding BasePoints, StringFormat='BasePoints: {0} |'}" />
+                <Run Text="{Binding Variance, StringFormat='Variance: {0} |'}" />
+                <Run Text="{Binding DieSides, StringFormat='DieSides: {0} |'}" />
+                <Run Text="{Binding PointsPerLevel, StringFormat='PointsPerLevel: {0} |'}" />
+                <Run Text="{Binding PointsPerResource, StringFormat='PointsPerResource: {0} |'}" />
+            </SelectableTextBlock>
+
+            <SelectableTextBlock TextWrapping="Wrap"
+                                 FontFamily="{StaticResource FrizQuadrataFont}"
+                                 FontSize="16"
+                                 Foreground="#FFD100">
+                <Run Text="{Binding BonusCoefficient, StringFormat='BonusCoefficient: {0} |'}" />
+                <Run Text="{Binding BonusCoefficientFromAp, StringFormat='BonusCoefficientFromAP: {0} '}" />
+            </SelectableTextBlock>
+
+            <SelectableTextBlock TextWrapping="Wrap"
+                                 FontFamily="{StaticResource FrizQuadrataFont}"
+                                 FontSize="16"
+                                 Foreground="#FFD100">
+                <Run Text="MiscValueA:" />
+                <Run Text="{Binding EffectMiscValues[0]}" />
+                <Run Text="{Binding MiscValueAInfo}" />
+            </SelectableTextBlock>
+
+            <SelectableTextBlock TextWrapping="Wrap"
+                                 FontFamily="{StaticResource FrizQuadrataFont}"
+                                 FontSize="16"
+                                 Foreground="#FFD100">
+                <Run Text="MiscValueB: " />
+                <Run Text="{Binding EffectMiscValues[1]}" />
+                <Run Text="{Binding MiscValueBInfo}" />
+            </SelectableTextBlock>
+            
+            <!-- Created Item -->
+            <StackPanel Orientation="Horizontal" 
+                        IsVisible="{Binding CreatesItem}">
+                <TextBlock Text="Created Item: "
+                           FontFamily="{StaticResource FrizQuadrataFont}"
+                           FontSize="16"
+                           Foreground="#FFD100"/>
+                <SelectableTextBlock FontFamily="{StaticResource FrizQuadrataFont}"
+                                     FontSize="16"
+                                     Foreground="#1eff00">
+                    <Run Text="{Binding EffectItemType}"/>
+                    <Run Text="{Binding ItemTypeName, StringFormat=({0})}"/>
+                </SelectableTextBlock>
                 
             </StackPanel>
         </StackPanel>
-        
-            <TextBlock/>
-            
-        </StackPanel>
-    </GroupBox>
+    </Border>
 </UserControl>

@@ -18,11 +18,16 @@ public partial class SpellEffectViewModel : ViewModelBase
     public int TriggerSpell => _spellEffectEntry?.FieldAs<int>("EffectTriggerSpell") ?? 0;
     public float Variance => _spellEffectEntry?.FieldAs<float>("Variance") ?? 0f;
     public int EffectItemType => _spellEffectEntry?.FieldAs<int>("EffectItemType") ?? 0;
+    public float PointsPerLevel => _spellEffectEntry?.FieldAs<float>("EffectRealPointsPerLevel") ?? 0f;
+    public float PointsPerResource => _spellEffectEntry?.FieldAs<float>("EffectPointsPerResource") ?? 0f;
+    public float BonusCoefficient => _spellEffectEntry?.FieldAs<float>("EffectBonusCoefficient") ?? 0f;
+    public float BonusCoefficientFromAp => _spellEffectEntry?.FieldAs<float>("BonusCoefficientFromAP") ?? 0f;
     
     // Convenience properties
     public SpellEffects EffectName => (SpellEffects)Effect;
     public SpellAuras EffectAuraName => (SpellAuras)EffectAura;
     public bool HasAura => EffectAuraName != SpellAuras.SPELL_AURA_NONE;
+    public bool HasPeriod => Period > 0;
     public bool HasTriggerSpell => TriggerSpell > 0;
     public bool CreatesItem => EffectItemType > 0 && EffectName == SpellEffects.SPELL_EFFECT_CREATE_ITEM;
     public string ItemTypeName => DbcMgr.ItemNamesByItemId.GetValueOrDefault(EffectItemType, string.Empty);

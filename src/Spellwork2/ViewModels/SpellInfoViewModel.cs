@@ -115,6 +115,7 @@ public class SpellInfoViewModel : ViewModelBase
             SpellEffects = spellEffectEntries
                 .Where(r => r.FieldAs<int>("DifficultyID") == DifficultyId)
                 .Select(r => new SpellEffectViewModel(r, this))
+                .OrderBy(r => r.EffectIndex)
                 .ToList();
         }
         
