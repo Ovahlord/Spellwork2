@@ -54,6 +54,7 @@ public class SpellInfoViewModel : ViewModelBase
     public bool HasMaxTargets => MaxTargets > 0;
     public bool HasMaxTargetLevel => MaxTargetLevel > 0;
     public bool HasDescriptionVariables => !string.IsNullOrWhiteSpace(DescriptionVariables);
+    public SpellInfoViewModel VM => this;
     
     // Post-processing data
     public ObservableCollection<AttributeInfo> Attributes { get; init; } = [];

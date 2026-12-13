@@ -1,0 +1,218 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Spellwork2.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Spellwork2.Views.SpellMiscView"
+             
+             x:Name="Root">
+    
+    <Border BorderThickness="2"
+            CornerRadius="5"
+            Background="#242424" 
+            Margin="2"
+            BoxShadow="0 0 5 2 Black">
+        
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="LightGray" Offset="0.0" />
+                <GradientStop Color="Gray" Offset="1.0" />
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        
+        <Grid RowDefinitions="Auto,*" 
+              ColumnDefinitions="Auto,*" >
+            <!-- Header -->
+            <Border Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    BorderThickness="2"
+                    CornerRadius="5"
+                    Background="#181818" 
+                    Margin="-2"
+                    BoxShadow="0 0 5 2 Black">
+        
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="LightGray" Offset="0.0" />
+                        <GradientStop Color="Gray" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+                
+                <TextBlock HorizontalAlignment="Center"
+                           Margin="0 5 0 0"
+                           Text="Misc"
+                           FontFamily="{StaticResource FrizQuadrataFont}"
+                           FontSize="18"
+                           Foreground="#FFD100"/>
+            </Border>
+            
+            <StackPanel Grid.Row="1" 
+                        Grid.Column="0" 
+                        Orientation="Horizontal"
+                        Margin="0 5 0 0">
+                
+                <TabControl TabStripPlacement="Left">
+                    <TabControl.Styles>
+                        <Style Selector="TabItem">
+                            <Setter Property="FontFamily" Value="{StaticResource FrizQuadrataFont}"/>
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Foreground" Value="#FFD100"/>
+                            <Setter Property="Padding" Value="5"/>
+                            <Setter Property="Width" Value="150"/>
+                        </Style>
+                        
+                        <Style Selector="TabItem:selected">
+                            <Setter Property="FontWeight" Value="Normal" />
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="5"/>
+                        </Style>
+                        
+                        <Style Selector="TabItem:selected /template/ Rectangle#PART_SelectedPipe">
+                            <Setter Property="Fill" Value="Transparent" />
+                        </Style>
+                    </TabControl.Styles>
+                    
+                    <TabItem Header="General">
+                        <Border BorderBrush="DimGray" 
+                                BorderThickness="2,0,0,0"
+                                Padding="5">
+                            
+                            <Grid ColumnDefinitions="200,*" 
+                                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                  Margin="20"
+                                  RowSpacing="10">
+                                
+                                <TextBlock Grid.Row="0"
+                                           Text="Spellfamily"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="0"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    
+                                    <Run Text="{Binding #Root.SpellInfo.SpellFamily}"/>
+                                    <Run Text="{Binding #Root.SpellInfo.SpellFamilyId, StringFormat={}({0})}"/>
+                                    
+                                </SelectableTextBlock>
+
+                                <TextBlock Grid.Column="0" Grid.Row="1" Text="Spellfamily Mask"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="1"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    
+                                    <Run Text="{Binding #Root.SpellInfo.SpellClassMasks[0], StringFormat={}0x{0:X8} - }" />
+                                    <Run Text="{Binding #Root.SpellInfo.SpellClassMasks[1], StringFormat={}0x{0:X8} - }" />
+                                    <Run Text="{Binding #Root.SpellInfo.SpellClassMasks[2], StringFormat={}0x{0:X8} - }" />
+                                    <Run Text="{Binding #Root.SpellInfo.SpellClassMasks[3], StringFormat={}0x{0:X8}}" />
+                                    
+                                </SelectableTextBlock>
+
+                                <TextBlock Grid.Column="0" Grid.Row="2" Text="School Mask"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="2"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    
+                                    <Run Text="{Binding #Root.SpellInfo.SchoolMask}"/>
+                                    <Run Text="{Binding #Root.SpellInfo.SchoolMaskInt, StringFormat={}(0x{0:X2})}"/>
+                                    
+                                </SelectableTextBlock>
+                                
+                                <TextBlock Grid.Column="0" Grid.Row="3" Text="Range"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="3"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    
+                                    <Run Text="{Binding #Root.SpellInfo.SpellRangeName}"/>
+                                    <Run Text="{Binding #Root.SpellInfo.SpellRangeId, StringFormat={}(Id: {0}) - }"/>
+                                    <Run>
+                                        <Run.Text>
+                                            <MultiBinding StringFormat="(Enemy: {0} - {1}yds) |">
+                                                <Binding Path="#Root.SpellInfo.MinRange[0]"/>
+                                                <Binding Path="#Root.SpellInfo.MaxRange[0]"/>
+                                            </MultiBinding>
+                                        </Run.Text>
+                                    </Run>
+                                    
+                                    <Run>
+                                        <Run.Text>
+                                            <MultiBinding StringFormat="(Friendly: {0} - {1}yds)">
+                                                <Binding Path="#Root.SpellInfo.MinRange[1]"/>
+                                                <Binding Path="#Root.SpellInfo.MaxRange[1]"/>
+                                            </MultiBinding>
+                                        </Run.Text>
+                                    </Run>
+                                    
+                                </SelectableTextBlock>
+                            </Grid>
+                            
+                        </Border>
+                    </TabItem>
+                
+                    <TabItem Header="Attributes">
+                        <Border BorderBrush="DimGray" 
+                                BorderThickness="2,0,0,0"
+                                Padding="20">
+                            
+                            <TableView ItemsSource="{Binding #Root.SpellInfo.Attributes}" 
+                                       IsVisible="{Binding #Root.SpellInfo.Attributes}"
+                                       Margin="2"
+                                       CanUserResizeColumns="False" 
+                                       x:DataType="vm:AttributeInfo">
+                                <TableView.Columns>
+                                    <TableViewColumn Header="Attribute" 
+                                                     Binding="{Binding AttributeTitle}" 
+                                                     Width="120"/>
+                                    <TableViewColumn Header="Value" 
+                                                     Binding="{Binding AttributeValue, StringFormat={}0x{0:X8}}" 
+                                                     Width="120"/>
+                                    <TableViewColumn Header="Enums"
+                                                     Width="*"
+                                                     MaxWidth="500">
+                                        <TableViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <SelectableTextBlock Text="{Binding AttributeNames}" TextWrapping="Wrap"/>
+                                            </DataTemplate>
+                                        </TableViewColumn.CellTemplate>
+                                    </TableViewColumn>
+                                </TableView.Columns>
+                            </TableView>
+                        </Border>
+                        
+                    </TabItem>
+                    
+                    <TabItem Header="Aura Info">
+                        
+                        <Border BorderBrush="DimGray" 
+                                BorderThickness="2,0,0,0"
+                                Padding="5">
+
+                        </Border>
+                        
+                    </TabItem>
+                    
+                </TabControl>
+            </StackPanel>
+            
+        </Grid>
+    </Border>
+    
+</UserControl>
