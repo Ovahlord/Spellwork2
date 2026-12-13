@@ -79,7 +79,7 @@
                                 Padding="5">
                             
                             <Grid ColumnDefinitions="200,*" 
-                                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                                   Margin="20"
                                   RowSpacing="10">
                                 
@@ -162,6 +162,66 @@
                                     </Run>
                                     
                                 </SelectableTextBlock>
+                                
+                                <TextBlock Grid.Column="0" Grid.Row="4" Text="Cast Time"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="4"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    <Run Text="@TODO"/>
+                                </SelectableTextBlock>
+                                
+                                <TextBlock Grid.Column="0" Grid.Row="5" Text="Cone Degrees"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="5"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    <Run Text="{Binding #Root.SpellInfo.ConeDegrees}"/>
+                                </SelectableTextBlock>
+                                
+                                <TextBlock Grid.Column="0" Grid.Row="6" Text="Cone Width"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="6"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    <Run Text="{Binding #Root.SpellInfo.ConeWidth}"/>
+                                </SelectableTextBlock>
+                                
+                                <TextBlock Grid.Column="0" Grid.Row="7" Text="Max Targets"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="7"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    <Run Text="{Binding #Root.SpellInfo.MaxTargets}"/>
+                                </SelectableTextBlock>
+                                
+                                <TextBlock Grid.Column="0" Grid.Row="8" Text="Max Target Level"
+                                           FontFamily="{StaticResource FrizQuadrataFont}"
+                                           FontSize="18"
+                                           Foreground="#FFD100"/>
+                                
+                                <SelectableTextBlock Grid.Column="1" Grid.Row="8"
+                                                     FontFamily="{StaticResource FrizQuadrataFont}"
+                                                     FontSize="18"
+                                                     Foreground="White">
+                                    <Run Text="{Binding #Root.SpellInfo.MaxTargetLevel}"/>
+                                </SelectableTextBlock>
                             </Grid>
                             
                         </Border>
@@ -200,6 +260,16 @@
                     </TabItem>
                     
                     <TabItem Header="Aura Info">
+                        
+                        <Border BorderBrush="DimGray" 
+                                BorderThickness="2,0,0,0"
+                                Padding="5">
+
+                        </Border>
+                        
+                    </TabItem>
+                    
+                    <TabItem Header="Scaling Info">
                         
                         <Border BorderBrush="DimGray" 
                                 BorderThickness="2,0,0,0"
